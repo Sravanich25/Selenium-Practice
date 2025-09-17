@@ -1,0 +1,93 @@
+package testng;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.Select;
+import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+public class RegisterUser {
+	
+	WebDriver driver;
+	
+	@BeforeMethod
+	public void setUp() {
+		driver = new ChromeDriver();
+		driver.get("https://automationexercise.com/");
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+	}
+	
+	@Test
+	public void RegisterUserTest() throws InterruptedException {
+		String title = driver.getTitle();
+		Assert.assertEquals("Automation Exercise", title);
+		System.out.println(title);
+		driver.findElement(By.xpath("//a[text()=' Signup / Login']")).click();
+		driver.findElement(By.xpath("//h2[text()='New User Signup!']")).isDisplayed();
+		driver.findElement(By.xpath("//input[@name = 'name']")).sendKeys("Joshna");
+		Thread.sleep(3000);
+		driver.findElement(By.xpath("//input[@name = 'email' and @data-qa ='signup-email']")).sendKeys("Joshana123@gmail.com");
+		Thread.sleep(3000);
+		driver.findElement(By.xpath("//button[text()='Signup']")).click();
+		Thread.sleep(3000);
+		driver.findElement(By.xpath("//b[text() = 'Enter Account Information']")).isDisplayed();
+		WebElement gender = driver.findElement(By.xpath("//input[@id = 'id_gender2']"));
+		if(!gender.isSelected()) {
+			gender.click();
+		}
+		Thread.sleep(3000);
+		driver.findElement(By.xpath("//input[@id = 'name']")).clear();
+		driver.findElement(By.xpath("//input[@id = 'name']")).sendKeys("Test1");
+		Thread.sleep(3000);
+		driver.findElement(By.xpath("//input[@id = 'password']")).sendKeys("Test1234");
+		Thread.sleep(3000);
+		driver.findElement(By.xpath("//select[@id='days']")).sendKeys("12");
+		Thread.sleep(3000);
+		driver.findElement(By.xpath("//select[@id='months']")).sendKeys("March");
+		Thread.sleep(3000);
+		driver.findElement(By.xpath("//select[@id='years']")).sendKeys("2019");
+		Thread.sleep(3000);
+		WebElement SignUp = driver.findElement(By.xpath("//label[text()='Sign up for our newsletter!']"));
+		if(!SignUp.isSelected()) {
+			SignUp.click();
+		}
+		WebElement Receive = driver.findElement(By.xpath("//label[text()='Receive special offers from our partners!']"));
+		if(!Receive.isSelected()) {
+			Receive.click();
+		}
+	}
+		
+		@Test
+		public void CreateAccount() {
+		driver.findElement(By.xpath("//input[@id='first_name']")).sendKeys("Joshna");
+		driver.findElement(By.xpath("//input[@id='last_name']")).sendKeys("Baggam");
+		driver.findElement(By.xpath("//input[@id='company']")).sendKeys("Wipro");
+		driver.findElement(By.xpath("//input[@id='address1']")).sendKeys("Madhurawada");
+		driver.findElement(By.xpath("//input[@id='address2']")).sendKeys("Vizag");
+		WebElement country=driver.findElement(By.xpath("//select[@id='country']"));
+		Select select= new Select(country);
+		select.selectByVisibleText("Australia");
+		driver.findElement(By.id("state")).sendKeys("AP");
+		driver.findElement(By.id("city")).sendKeys("Vizag");
+		driver.findElement(By.id("zipcode")).sendKeys("530041");
+		driver.findElement(By.id("mobile_number")).sendKeys("64563476387847");
+		driver.findElement(By.xpath("//button[text()='Create Account']")).click();
+		
+	}
+	
+	
+	@AfterMethod
+	public void tearDown() {
+		driver.close();
+	}
+	
+
+}

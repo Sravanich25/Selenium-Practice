@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;AssIfElse.java&apos; to &apos;assignments.AssIfElse.java&apos;&#x0D;&#x0A;- Original project: &apos;SeleniumSeasons&apos;&#x0D;&#x0A;- Destination element: &apos;assignments.AssIfElse.java&apos;&#x0D;&#x0A;- Original element: &apos;assignments.AssIfElse.java&apos;" description="Copy compilation unit" destination="/src&lt;assignments{AssIfElse.java" element1="/src&lt;assignments{AssIfElse.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1740317587621" units="1" version="1.0"/>
+</session>
